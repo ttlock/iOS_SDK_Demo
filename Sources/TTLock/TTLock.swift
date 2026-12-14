@@ -1,0 +1,1 @@
+// Required by SwiftPM: links TTLockBinary (see Package.swift).

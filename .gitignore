@@ -1,0 +1,11 @@
+# Swift Package Manager (generated locally; do not commit)
+.build/
+Package.resolved
+.swiftpm/
+
+# Xcode user state
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store

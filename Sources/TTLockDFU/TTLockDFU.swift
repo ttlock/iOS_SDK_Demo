@@ -1,0 +1,1 @@
+// Required by SwiftPM: links TTLockDFUBinary + NordicDFU (see Package.swift).
