@@ -9,37 +9,32 @@ Minimum iOS Target: iOS 15.0
 
 ### By Swift Package Manager
 
-Repository URL (same Git repo as the demo):
+Package URL:`https://github.com/ttlock/iOS_SDK_Demo.git`
 
-`https://github.com/ttlock/iOS_SDK_Demo.git` (use a version tag, e.g. `3.7.0`).
-
-1. Xcode → **File → Add Package Dependencies…** → enter the URL above.  
-2. Add product **TTLock** (one library: **TTLock** + **TTLockDFU** xcframeworks, and **NordicDFU** for firmware upgrade).  
-3. In Swift use `import TTLock` / `import TTLockDFU` (Objective-C: `#import <TTLock/TTLock.h>`).  
-4. **Important:** In your **app** target → Build Settings → Other Linker Flags, add `-ObjC` (skip if already present). SwiftPM cannot set this inside the package (`unsafeFlags` would block other projects from depending on TTLock).
+1. Xcode → **File → Add Package Dependencies…** → enter the URL above → add product **TTLock**.  
+2. App target → Other Linker Flags → add `-ObjC` (skip if already present).  
+3. Add `NSBluetoothAlwaysUsageDescription` to the app `Info.plist`.
 
 ### By Cocoapods
 
-**Note:** CocoaPods Trunk is read-only. Official `pod 'TTLock'` / `pod 'TTLockDFU'` installs from Trunk are available **up to 3.7.0 only**. Versions **after 3.7.0** will not be published to Trunk — use **Swift Package Manager** (recommended) or Manual integration.
+CocoaPods Trunk is read-only. Trunk installs are available **up to 3.7.0 only**. For newer versions, use SPM or Manual integration.
 
-For **3.7.0 and earlier**, add the following to your Podfile:
-<br>use_frameworks!
-<br>target 'YourAppTargetName' do
-<br>pod 'TTLock' #（Required）
-<br>pod 'TTLockDFU'  #（Optional）（ If you need to upgrade devices into your application ）
-<br>end
+```ruby
+use_frameworks!
+target 'YourAppTargetName' do
+  pod 'TTLock'      # Required
+  pod 'TTLockDFU'   # Optional (device firmware upgrade)
+end
+```
 
-Second, pod install
-
-To pin Trunk’s last release explicitly:
-<br>`pod 'TTLock', '3.7.0'`
-<br>`pod 'TTLockDFU', '3.7.0'`
+Then run `pod install`. To pin the last Trunk release: `pod 'TTLock', '3.7.0'`.
 
 ### By Manually
 
-1、Drag the corresponding frameworks into the project.(Check Target->General->Frameworks, Libraries and Embedded Content contains the frameworks）
-<br>2、Find Target->Build Phases -> Link Binary With Libraries ,add CoreBluetooth.framework.
-<br>3、Important! Find Target->Build Settings -> Linking -> Other Linker Flags ,add -ObjC（If it already exists, there is no need to add it.）
+1. Drag the frameworks into the project (Target → General → Frameworks, Libraries, and Embedded Content).  
+2. Link Binary With Libraries → add `CoreBluetooth.framework`.  
+3. Other Linker Flags → add `-ObjC` (skip if already present).  
+4. Add the Bluetooth usage description to `Info.plist`.
 
 ## Introduction
 
