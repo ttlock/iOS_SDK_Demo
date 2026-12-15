@@ -8,7 +8,9 @@ let package = Package(
         .iOS(.v15),
     ],
     products: [
-        .library(name: "TTLock", targets: ["TTLock"]),
+        // Product name stays TTLock; wrapper target must NOT be named TTLock / TTLockDFU
+        // or it shadows the xcframework modules and `import TTLock` sees an empty Swift module.
+        .library(name: "TTLock", targets: ["TTLockWrapper"]),
     ],
     dependencies: [
         .package(
@@ -26,15 +28,15 @@ let package = Package(
             path: "TTLockFrameworks/TTLockDFU.xcframework"
         ),
         .target(
-            name: "TTLock",
+            name: "TTLockWrapper",
             dependencies: [
                 "TTLockBinary",
                 "TTLockDFUBinary",
                 .product(name: "NordicDFU", package: "IOS-DFU-Library"),
             ],
-            path: "Sources/TTLock",
-            // Do not use .unsafeFlags(["-ObjC"]) here: SwiftPM forbids depending on
-            // packages that declare unsafe flags. Apps must add -ObjC themselves (see README).
+            path: "Sources/TTLockWrapper",
+            // Do not use .unsafeFlags(["-ObjC"]): SwiftPM forbids depending on packages
+            // that declare unsafe flags. Apps must add -ObjC themselves (see README).
             linkerSettings: [
                 .linkedFramework("CoreBluetooth"),
                 .linkedLibrary("z"),

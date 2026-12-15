@@ -15,7 +15,8 @@ Repository URL (same Git repo as the demo):
 
 1. Xcode → **File → Add Package Dependencies…** → enter the URL above.  
 2. Add product **TTLock** (one library: **TTLock** + **TTLockDFU** xcframeworks, and **NordicDFU** for firmware upgrade).  
-3. **Important:** In your **app** target → Build Settings → Other Linker Flags, add `-ObjC` (skip if already present). SwiftPM cannot set this inside the package (`unsafeFlags` would block other projects from depending on TTLock).
+3. In Swift use `import TTLock` / `import TTLockDFU` (Objective-C: `#import <TTLock/TTLock.h>`).  
+4. **Important:** In your **app** target → Build Settings → Other Linker Flags, add `-ObjC` (skip if already present). SwiftPM cannot set this inside the package (`unsafeFlags` would block other projects from depending on TTLock).
 
 ### By Cocoapods
 
