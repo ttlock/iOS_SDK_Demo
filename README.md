@@ -9,10 +9,12 @@ Minimum iOS Target: iOS 15.0
 
 ### By Swift Package Manager
 
-Same repository URL as CocoaPods: `https://github.com/ttlock/iOS_SDK_Demo.git` (use a version tag, e.g. `3.7.0`).
+Repository URL (same Git repo as the demo):
 
-1、Xcode → **File → Add Package Dependencies…** → enter the URL above.  
-2、Add products: **TTLock** (required); **TTLockDFU** (optional, for device firmware upgrade).
+`https://github.com/ttlock/iOS_SDK_Demo.git` (use a version tag, e.g. `3.7.0`).
+
+1. Xcode → **File → Add Package Dependencies…** → enter the URL above.  
+2. Add product **TTLock** (one library: **TTLock** + **TTLockDFU** xcframeworks, and **NordicDFU** for firmware upgrade).
 
 ### By Cocoapods
 

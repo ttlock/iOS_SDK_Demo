@@ -9,10 +9,8 @@ let package = Package(
     ],
     products: [
         .library(name: "TTLock", targets: ["TTLock"]),
-        .library(name: "TTLockDFU", targets: ["TTLockDFU"]),
     ],
     dependencies: [
-        // Matches TTLockDFU.podspec: pod 'iOSDFULibrary', '~> 4.14.0'
         .package(
             url: "https://github.com/NordicSemiconductor/IOS-DFU-Library.git",
             .upToNextMajor(from: "4.14.0")
@@ -29,26 +27,15 @@ let package = Package(
         ),
         .target(
             name: "TTLock",
-            dependencies: ["TTLockBinary"],
-            path: "Sources/TTLock",
-            linkerSettings: [
-                .linkedFramework("CoreBluetooth"),
-                // Matches TTLock.podspec: s.xcconfig OTHER_LDFLAGS -ObjC
-                .unsafeFlags(["-ObjC"]),
-            ]
-        ),
-        .target(
-            name: "TTLockDFU",
             dependencies: [
-                "TTLock",
+                "TTLockBinary",
                 "TTLockDFUBinary",
                 .product(name: "NordicDFU", package: "IOS-DFU-Library"),
             ],
-            path: "Sources/TTLockDFU",
+            path: "Sources/TTLock",
             linkerSettings: [
                 .linkedFramework("CoreBluetooth"),
                 .linkedLibrary("z"),
-                // Matches TTLockDFU.podspec: s.xcconfig OTHER_LDFLAGS -ObjC
                 .unsafeFlags(["-ObjC"]),
             ]
         ),
