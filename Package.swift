@@ -33,10 +33,11 @@ let package = Package(
                 .product(name: "NordicDFU", package: "IOS-DFU-Library"),
             ],
             path: "Sources/TTLock",
+            // Do not use .unsafeFlags(["-ObjC"]) here: SwiftPM forbids depending on
+            // packages that declare unsafe flags. Apps must add -ObjC themselves (see README).
             linkerSettings: [
                 .linkedFramework("CoreBluetooth"),
                 .linkedLibrary("z"),
-                .unsafeFlags(["-ObjC"]),
             ]
         ),
     ]

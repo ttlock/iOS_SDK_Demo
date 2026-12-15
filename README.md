@@ -14,11 +14,14 @@ Repository URL (same Git repo as the demo):
 `https://github.com/ttlock/iOS_SDK_Demo.git` (use a version tag, e.g. `3.7.0`).
 
 1. Xcode → **File → Add Package Dependencies…** → enter the URL above.  
-2. Add product **TTLock** (one library: **TTLock** + **TTLockDFU** xcframeworks, and **NordicDFU** for firmware upgrade).
+2. Add product **TTLock** (one library: **TTLock** + **TTLockDFU** xcframeworks, and **NordicDFU** for firmware upgrade).  
+3. **Important:** In your **app** target → Build Settings → Other Linker Flags, add `-ObjC` (skip if already present). SwiftPM cannot set this inside the package (`unsafeFlags` would block other projects from depending on TTLock).
 
 ### By Cocoapods
 
-First, add the following line to your Podfile:
+**Note:** CocoaPods Trunk is read-only. Official `pod 'TTLock'` / `pod 'TTLockDFU'` installs from Trunk are available **up to 3.7.0 only**. Versions **after 3.7.0** will not be published to Trunk — use **Swift Package Manager** (recommended) or Manual integration.
+
+For **3.7.0 and earlier**, add the following to your Podfile:
 <br>use_frameworks!
 <br>target 'YourAppTargetName' do
 <br>pod 'TTLock' #（Required）
@@ -26,6 +29,10 @@ First, add the following line to your Podfile:
 <br>end
 
 Second, pod install
+
+To pin Trunk’s last release explicitly:
+<br>`pod 'TTLock', '3.7.0'`
+<br>`pod 'TTLockDFU', '3.7.0'`
 
 ### By Manually
 
