@@ -17,6 +17,7 @@
 
 @class TTScanModel;
 @class TTSystemInfoModel;
+@class TTWakeUpRule;
 
 typedef void(^TTScanBlock)(TTScanModel *scanModel);
 typedef void(^TTBluetoothStateBlock)(TTBluetoothState state);
@@ -103,6 +104,8 @@ typedef void(^TTGetAllValidQrCodesSucceedBlock)(NSString *allQrCodesJsonString);
 typedef void(^TTGetUnauthorizedAttemptAlertBlock)(NSArray <NSNumber *>* types, int attemptAlertCount, int lockoutDuration);
 
 typedef void(^TTGetThirdDeviceResultSucceedBlock)(NSString *deviceMac);
+
+typedef void(^TTGetWakeUpRulesSucceedBlock)(NSArray<TTWakeUpRule *> *rules);
 
 typedef void(^TTGetSpecialValueSucceedBlock)(long long specialValue) DEPRECATED_MSG_ATTRIBUTE("SDK3.1.0,Use TTGetFeatureValueSucceedBlock");
 

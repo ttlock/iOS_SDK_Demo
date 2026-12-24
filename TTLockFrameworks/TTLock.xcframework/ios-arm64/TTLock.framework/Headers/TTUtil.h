@@ -18,6 +18,11 @@ NS_ASSUME_NONNULL_BEGIN
  */
 + (BOOL)isSupportFeature:(TTLockFeatureValue)feature lockData:(NSString *)lockData;
 
+/**
+ featureValue is the feature hex string itself, not encrypted lockData.
+ */
++ (BOOL)containsFeature:(TTLockFeatureValue)feature inFeatureValue:(NSString *)featureValue;
+
 + (TTLockType)getLockTypeWithLockVersion:(NSDictionary *)lockVersion;
 
 #pragma mark - deprecated

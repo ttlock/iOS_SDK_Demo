@@ -5,7 +5,7 @@
 //  Created by Jinbo Lu on 2019/4/23.
 //  Copyright © 2019 Sciener. All rights reserved.
 
-//  version:3.7.0
+//  version:3.7.2
 
 #import <Foundation/Foundation.h>
 #import <TTLock/TTBlocks.h>
@@ -1921,6 +1921,36 @@ Config Camera Lock Wifi
                               lockData:(NSString *)lockData
                                success:(TTSucceedBlock)success
                                failure:(TTFailedBlock)failure;
+
+/**
+ Set wake-up rules (full replacement).
+ Only one rule type is allowed at a time:
+ - Fixed time: up to 10 rules, value is minutes 1~65535
+ - Time interval: up to 1 rule, value is hours 1~24
+ Pass an empty array to clear all rules.
+ Require feature: TTLockFeatureValueNBAwake
+
+ @param rules see TTWakeUpRule
+ @param lockData The lock data string used to operate lock
+ @param success A block invoked when the operation is successful
+ @param failure A block invoked when the operation fails
+ */
++ (void)setWakeUpRules:(NSArray<TTWakeUpRule *> *)rules
+              lockData:(NSString *)lockData
+               success:(TTSucceedBlock)success
+               failure:(TTFailedBlock)failure;
+
+/**
+ Get wake-up rules.
+ Require feature: TTLockFeatureValueNBAwake
+
+ @param lockData The lock data string used to operate lock
+ @param success A block invoked when the operation is successful
+ @param failure A block invoked when the operation fails
+ */
++ (void)getWakeUpRulesWithLockData:(NSString *)lockData
+                           success:(TTGetWakeUpRulesSucceedBlock)success
+                           failure:(TTFailedBlock)failure;
 
 
 #pragma mark - deprecated

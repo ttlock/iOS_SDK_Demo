@@ -466,6 +466,7 @@ typedef NS_ENUM(NSInteger,TTLockFeatureValue) {
     TTLockFeatureValueFaceFeatureDataType = 132,
     TTLockFeatureValueFingerprintFeatureDataType = 133,
     TTLockFeatureValuePowerSaverConstantPowerSupply = 134,
+    TTLockFeatureValueUnlockOrLockText = 135,
 };
 
 typedef NS_ENUM(NSInteger, TTAliasType) {

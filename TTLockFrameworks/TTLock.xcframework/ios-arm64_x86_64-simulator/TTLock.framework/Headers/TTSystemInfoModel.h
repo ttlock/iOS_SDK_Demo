@@ -38,3 +38,16 @@
 @property (nonatomic, assign) BOOL canOpenOutOfWorkingTime;
 
 @end
+
+
+typedef NS_ENUM(NSInteger, TTWakeUpRuleType) {
+    TTWakeUpRuleTypeFixedTime = 1,  // Fixed time, value is minutes 1~65535
+    TTWakeUpRuleTypeInterval = 2,   // Interval, value is hours 1~24
+};
+
+@interface TTWakeUpRule : NSObject
+
+@property (nonatomic, assign) TTWakeUpRuleType ruleType;
+@property (nonatomic, assign) NSInteger value;
+
+@end

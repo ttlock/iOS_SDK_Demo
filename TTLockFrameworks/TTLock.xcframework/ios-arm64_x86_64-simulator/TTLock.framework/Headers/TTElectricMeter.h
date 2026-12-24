@@ -66,6 +66,8 @@ typedef NS_ENUM(NSInteger,TTElectricMeterFeature) {
     TTElectricMeterFeatureCatOne = 0,
     TTElectricMeterFeatureTelink = 1,
     TTElectricMeterFeatureTelinkLongPacketUpgrade = 2,
+    TTElectricMeterFeatureThreePhase = 3,
+    TTElectricMeterFeatureTransformerRatio = 4,
 };
 
 typedef void(^TTElectricMeterScanBlock)(TTElectricMeterModel *model);
@@ -73,6 +75,7 @@ typedef void(^TTElectricMeterSuccessBlock)(void);
 typedef void(^TTElectricMeterAddSuccessBlock)(TTElectricMeterAddResult *result);
 typedef void(^TTElectricMeterFailBlock)(TTElectricMeterError error, NSString *errorMsg);
 typedef void(^TTElectricMeterGetDeviceInfoBlock)(TTElectricDeviceInfoModel *model);
+typedef void(^TTElectricMeterGetTransformerRatioBlock)(NSInteger transformerRatio);
 
 + (void)setClientParamWithUrl:(NSString *)url
                      clientId:(NSString *)clientId
@@ -202,6 +205,38 @@ typedef void(^TTElectricMeterGetDeviceInfoBlock)(TTElectricDeviceInfoModel *mode
 + (void)enterUpgradeModeWithMac:(NSString *)mac
                         success:(TTElectricMeterSuccessBlock)success
                         failure:(TTElectricMeterFailBlock)failure;
+
+/*
+ @param mac The mac of the electric meter
+ */
++ (void)readThreePhaseDataWithMac:(NSString *)mac
+                          success:(TTElectricMeterSuccessBlock)success
+                          failure:(TTElectricMeterFailBlock)failure;
+
+/*
+ @param mac The mac of the electric meter
+ @param maxPower max Power, unit KW, max 4294967295
+ */
++ (void)setThreePhaseMaxPowerWithMac:(NSString *)mac
+                            maxPower:(NSInteger)maxPower
+                             success:(TTElectricMeterSuccessBlock)success
+                             failure:(TTElectricMeterFailBlock)failure;
+
+/*
+ @param mac The mac of the electric meter
+ */
++ (void)getTransformerRatioWithMac:(NSString *)mac
+                           success:(TTElectricMeterGetTransformerRatioBlock)success
+                           failure:(TTElectricMeterFailBlock)failure;
+
+/*
+ @param mac The mac of the electric meter
+ @param transformerRatio transformer ratio
+ */
++ (void)setTransformerRatioWithMac:(NSString *)mac
+                 transformerRatio:(NSInteger)transformerRatio
+                          success:(TTElectricMeterSuccessBlock)success
+                          failure:(TTElectricMeterFailBlock)failure;
 
 + (BOOL)supportFunction:(TTElectricMeterFeature)function featureValue:(NSString *)featureValue;
 
