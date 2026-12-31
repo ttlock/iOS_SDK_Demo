@@ -209,22 +209,6 @@ typedef void(^TTElectricMeterGetTransformerRatioBlock)(NSInteger transformerRati
 /*
  @param mac The mac of the electric meter
  */
-+ (void)readThreePhaseDataWithMac:(NSString *)mac
-                          success:(TTElectricMeterSuccessBlock)success
-                          failure:(TTElectricMeterFailBlock)failure;
-
-/*
- @param mac The mac of the electric meter
- @param maxPower max Power, unit KW, max 4294967295
- */
-+ (void)setThreePhaseMaxPowerWithMac:(NSString *)mac
-                            maxPower:(NSInteger)maxPower
-                             success:(TTElectricMeterSuccessBlock)success
-                             failure:(TTElectricMeterFailBlock)failure;
-
-/*
- @param mac The mac of the electric meter
- */
 + (void)getTransformerRatioWithMac:(NSString *)mac
                            success:(TTElectricMeterGetTransformerRatioBlock)success
                            failure:(TTElectricMeterFailBlock)failure;
